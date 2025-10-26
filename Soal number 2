@@ -1,0 +1,53 @@
+#include <iostream>   
+#include <cmath>      // Library untuk fungsi matematika (sqrt, pow)
+using namespace std;
+
+// Deklarasi nilai konstanta PI
+const float PI = 3.1416; 
+
+// Deklarasi (prototype) fungsi-fungsi yang akan digunakan
+double distance(double x1, double x2, double y1, double y2);   // Menghitung jarak antara dua titik
+double radius(double x1, double x2, double y1, double y2);     // Menghitung jari-jari lingkaran
+double circumference(double r);                                // Menghitung keliling lingkaran
+double area(double r);                                         // Menghitung luas lingkaran
+
+int main() {
+    double x1, x2, y1, y2;   // Variabel untuk menyimpan koordinat titik
+
+    cout << "Enter the coordinates of the first point (x1 y1): ";
+    cin >> x1 >> y1;    // Input titik pertama
+    cout << "Enter the coordinates of the second point (x2 y2): ";
+    cin >> x2 >> y2;    // Input titik kedua
+
+    double r = radius(x1, x2, y1, y2);   // Memanggil fungsi radius untuk menghitung jari-jari
+
+    // Menampilkan hasil perhitungan ke layar
+    cout << "Distance between the two points: " << distance(x1, x2, y1, y2) << endl;   // Menampilkan jarak dua titik
+    cout << "Radius of the circle: " << r << endl;                                     // Menampilkan jari-jari lingkaran
+    cout << "Circumference of the circle: " << circumference(r) << endl;               // Menampilkan keliling lingkaran
+    cout << "Area of the circle: " << area(r) << endl;                                 // Menampilkan luas lingkaran
+
+    return 0;   // Mengakhiri program dengan sukses
+}
+
+// Fungsi untuk menghitung jarak dua titik (menggunakan teorema Pythagoras)
+double distance(double x1, double x2, double y1, double y2) {
+    double result = sqrt(pow((x1 - x2), 2) + pow((y1 - y2), 2));   // Rumus: √((x2 - x1)² + (y2 - y1)²)
+    return result;  // Mengembalikan hasil jarak
+}
+
+// Fungsi untuk menghitung jari-jari lingkaran
+double radius(double x1, double x2, double y1, double y2) {
+    double r = distance(x1, x2, y1, y2);   // Di sini, jari-jari dianggap sama dengan jarak dua titik
+    return r;   // Mengembalikan nilai jari-jari
+}
+
+// Fungsi untuk menghitung keliling lingkaran
+double circumference(double r) {
+    return 2 * PI * r;   // Rumus keliling: 2 * π * r
+}
+
+// Fungsi untuk menghitung luas lingkaran
+double area(double r) {
+    return PI * r * r;   // Rumus luas: π * r²
+}
